@@ -62,6 +62,28 @@ segment3.ts
 | **DASH** | 🟡 中 | 🟡 中 | 🟡 中 | 高画質配信 |
 | **RTMP** | 🟢 低 | 🟡 中 | 🔴 低 | Flash 時代の遺産 |
 
+### 🏢 実際のサービス事例
+
+#### 主に HLS を使うサービス
+- **Apple TV+**（当然HLS、CMAFベース）
+- **iTunes Store** 映画/TV番組配信
+- **Abema**（HLSベース）
+- **ニコニコ生放送**（HLS）
+- **U-NEXT**（HLS）
+- **FOD**（HLS）
+- **テレビ局系の公式配信サービス**（TVer、NHK+など）
+
+#### 主に DASH （Dynamic Adaptive Streaming over HTTP） を使うサービス
+（※Apple製品向けはHLS併用が多い）
+- **YouTube**  
+  - PCブラウザ: DASH  
+  - iOSアプリ/Safari: HLS
+- **Netflix**（PCブラウザはDASH、Apple端末はHLS）
+- **Amazon Prime Video**（PCはDASH、AppleはHLS）
+- **Disney+**（同上）
+- **Hulu**（米国版も日本版もPCはDASH）
+- **Twitch**（WebプレイヤーはDASH系、低遅延モードは別プロトコル）
+
 ---
 
 ## 💻 実装してみよう
@@ -99,7 +121,25 @@ if (Hls.isSupported()) {
 
 ## 🔧 高度な機能
 
-### 1. 品質選択機能
+### 1. MediaSource API との関係
+
+HLS.js は内部で **MediaSource Extensions (MSE)** を使用
+
+```javascript
+// MediaSource がサポートされているかチェック
+if ('MediaSource' in window) {
+  console.log('MSE サポートあり');
+  // HLS.js が使用可能
+}
+
+// MediaSource の仕組み
+// 1. MediaSource オブジェクトを作成
+// 2. SourceBuffer を追加してメディアデータを処理  
+// 3. セグメントを appendBuffer() でバッファに追加
+// 4. HTMLVideoElement で再生
+```
+
+### 2. 品質選択機能
 
 ```javascript
 // 品質レベルを取得
@@ -115,7 +155,7 @@ hls.currentLevel = 2; // 3番目の品質レベルを選択
 hls.currentLevel = -1; // 自動選択に戻す
 ```
 
-### 2. エラーハンドリング
+### 3. エラーハンドリング
 
 ```javascript
 hls.on(Hls.Events.ERROR, (event, data) => {
@@ -248,6 +288,12 @@ A: 用途次第！リアルタイム性が重要なら WebRTC、一般的な動�
 **Q: Safari で hls.js は必要？**  
 A: 不要！Safari は HLS をネイティブサポート
 
+**Q: MediaSource API とは何？**  
+A: JavaScript で動画データを動的に制御する API。HLS.js が内部で使用している
+
+**Q: MSE をサポートしていないブラウザは？**  
+A: 古い Internet Explorer など。ただし現代のブラウザはほぼ全てサポート済み
+
 **Q: 遅延を短くするには？**  
 A: セグメント長を短くする、Low Latency HLS を使用する
 
@@ -257,6 +303,7 @@ A: セグメント長を短くする、Low Latency HLS を使用する
 
 - [HLS.js 公式ドキュメント](https://github.com/video-dev/hls.js/)
 - [Apple HLS 仕様](https://tools.ietf.org/html/rfc8216)
+- [MediaSource Extensions API](https://developer.mozilla.org/ja/docs/Web/API/MediaSource)
 - [今回のデモコード](./index.html)
 
 ---
