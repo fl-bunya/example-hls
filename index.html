@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HLS デモ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        #video {
+            width: 100%;
+            height: auto;
+            background-color: #000;
+            border-radius: 5px;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .url-input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-width: 200px;
+        }
+        
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            min-height: 20px;
+        }
+        
+        .status.loading {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .sample-urls {
+            margin-top: 20px;
+        }
+        
+        .sample-urls h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .sample-url {
+            display: block;
+            margin: 5px 0;
+            padding: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #495057;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .sample-url:hover {
+            background-color: #e9ecef;
+        }
+        
+        .quality-selector {
+            margin-left: 10px;
+        }
+        
+        select {
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 HLS ストリーミングデモ</h1>
+        
+        <video id="video" controls playsinline>
+            お使いのブラウザはHTML5動画をサポートしていません。
+        </video>
+        
+        <div class="controls">
+            <input type="text" id="urlInput" class="url-input" placeholder="HLS ストリーミングURLを入力してください..." />
+            <button id="loadBtn">読み込み</button>
+            <button id="playBtn" disabled>再生</button>
+            <button id="pauseBtn" disabled>停止</button>
+            <div class="quality-selector">
+                <label for="qualitySelect">画質:</label>
+                <select id="qualitySelect">
+                    <option value="-1">自動</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="sample-urls">
+            <h3>サンプルURL（テスト用）:</h3>
+            <a href="#" class="sample-url" data-url="https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8">
+                Tears of Steel (テストストリーム)
+            </a>
+            <a href="#" class="sample-url" data-url="https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8">
+                Sintel (アニメーション)
+            </a>
+            <a href="#" class="sample-url" data-url="https://playertest.longtailvideo.com/adaptive/elephant-dream/elephant-dream.m3u8">
+                Elephant Dream
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="app.js"></script>
+</body>
+</html>
